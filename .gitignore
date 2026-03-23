@@ -28,6 +28,8 @@ sysinfo.txt
 *.booproj
 *.svd
 
+.vscode/
+.vs/
 .idea/
 *.sln.iml
 
