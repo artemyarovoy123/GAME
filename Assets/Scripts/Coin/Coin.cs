@@ -10,6 +10,8 @@ public class Coin : MonoBehaviour
     [SerializeField] private bool isDragging = false;
     private Vector3 dragOffset;
 
+    [SerializeField] private Hammer hammer;
+
     void Start()
     {
         mesh = GetComponent<CoinMesh>();
@@ -18,6 +20,8 @@ public class Coin : MonoBehaviour
 
     void Update()
     {
+        if (!hammer.isVisible) return;
+
         var mouse = Mouse.current;
         if (mouse == null) return;
 

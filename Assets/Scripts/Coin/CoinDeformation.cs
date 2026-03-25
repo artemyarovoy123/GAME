@@ -1,9 +1,5 @@
-using System;
-using System.Collections.Generic;
-
 using UnityEngine;
 using UnityEngine.InputSystem;
-using static UnityEngine.Rendering.HableCurve;
 
 [RequireComponent (typeof(CoinMesh))]
 public class CoinDeformation : MonoBehaviour
@@ -14,6 +10,8 @@ public class CoinDeformation : MonoBehaviour
 
     [SerializeField] private float range = 0.3f;
     [SerializeField] private float force = 0.05f;
+
+    [SerializeField] private Hammer hammer;
 
     public float[] Depth
     {
@@ -92,6 +90,8 @@ public class CoinDeformation : MonoBehaviour
 
     private void Update()
     {
+        if (hammer.isVisible) return;
+
         if (!Mouse.current.leftButton.wasPressedThisFrame) return;
 
         var wp = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
