@@ -45,3 +45,5 @@ Thumbs.db
 /Il2CppBuildCache/
 
 .gradle/
+
+/Assets/_Recovery*
