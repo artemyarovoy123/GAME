@@ -1,7 +1,9 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(CoinMesh), typeof(CoinDeformation))]
+[DefaultExecutionOrder(0)]
 public class Coin : MonoBehaviour
 {
     private CoinMesh mesh;
@@ -10,7 +12,8 @@ public class Coin : MonoBehaviour
     [SerializeField] private bool isDragging = false;
     private Vector3 dragOffset;
 
-    [SerializeField] private Hammer hammer;
+
+    public TMP_Text output;
 
     void Start()
     {
@@ -20,8 +23,6 @@ public class Coin : MonoBehaviour
 
     void Update()
     {
-        if (!hammer.isVisible) return;
-
         var mouse = Mouse.current;
         if (mouse == null) return;
 
@@ -30,20 +31,41 @@ public class Coin : MonoBehaviour
 
         Vector2 local = (Vector2)transform.InverseTransformPoint(wp);
 
-        if (mouse.leftButton.wasPressedThisFrame && local.magnitude <= mesh.Radius)
+        if (mouse.rightButton.wasPressedThisFrame && local.magnitude <= mesh.Radius)
         {
             isDragging = true;
             dragOffset = transform.position - wp;
         }
 
-        if (mouse.leftButton.isPressed && isDragging)
+        if (mouse.rightButton.isPressed && isDragging)
         {
             transform.position = wp + dragOffset;
         }
 
-        if (mouse.leftButton.wasReleasedThisFrame)
+        if (mouse.rightButton.wasReleasedThisFrame)
         {
             isDragging = false;
         }
+
+        if(mouse.leftButton.wasPressedThisFrame)
+        {
+            Depth();
+        }
+    }
+
+    public void Depth()
+    {
+        float count = 0;
+
+        if (def == null) return; 
+
+        foreach (float d in def.Depth)
+        {
+            count += d;
+        }
+
+        count = count / def.Depth.Length;
+
+        if(output!=null) output.text = $"Average depth: {count.ToString()}";
     }
 }
